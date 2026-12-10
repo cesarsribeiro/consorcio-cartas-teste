@@ -1,0 +1,13 @@
+{
+  "name": "consorcio-cartas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Desafio Consórcio Market: lista 3 cartas da API e permite escolher a ordem.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

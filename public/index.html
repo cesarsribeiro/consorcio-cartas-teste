@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartas de consórcio | Consórcio Market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --azul:#14183F; --roxo:#6A44FF; --roxo-logo:#5F20CF; --verde:#13D3B9;
+  --fundo:#F1F3F8; --borda:#E3E7F0; --texto:#14183F; --suave:#5B6180; --raio:10px;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+header{background:var(--azul);color:#fff;border-bottom:4px solid var(--verde)}
+header div{max-width:900px;margin:0 auto;padding:28px 20px}
+header p{margin:0 0 4px;font-weight:600;color:var(--verde)}
+header h1{margin:0;font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15;font-weight:700}
+main{max-width:900px;margin:0 auto;padding:24px 20px 56px}
+.controles{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-bottom:20px}
+.controles span{font-weight:600}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+button,.link{font:inherit;font-weight:600;border-radius:var(--raio);cursor:pointer}
+.opcoes button{background:#fff;color:var(--texto);border:1px solid var(--borda);padding:10px 16px}
+.opcoes button:hover{border-color:var(--roxo)}
+.opcoes button[aria-pressed="true"]{background:var(--roxo);border-color:var(--roxo);color:#fff}
+.sortear{margin-left:auto;background:transparent;color:var(--roxo-logo);border:1px solid var(--roxo-logo);padding:10px 16px}
+.sortear:hover{background:var(--roxo-logo);color:#fff}
+.sortear:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid var(--roxo);outline-offset:2px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.carta{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:20px;display:grid;grid-template-columns:1fr auto;gap:16px 24px;align-items:end}
+.tipo{display:inline-block;font-size:.85rem;font-weight:600;color:var(--roxo-logo);margin:0 0 2px}
+.adm{margin:0 0 12px;color:var(--suave)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 20px;margin:0}
+dt{font-size:.85rem;color:var(--suave)}
+dd{margin:0;font-weight:600;font-size:1.05rem}
+.destaque{color:var(--roxo-logo);font-weight:700}
+.destaque::after{content:"";display:block;height:3px;width:28px;margin-top:2px;background:var(--verde);border-radius:2px}
+.link{display:inline-block;background:var(--roxo);color:#fff;text-decoration:none;padding:10px 16px;text-align:center}
+.link:hover{background:var(--roxo-logo)}
+.aviso{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:28px 20px;text-align:center;color:var(--suave)}
+.aviso button{margin-top:12px;background:var(--roxo);color:#fff;border:0;padding:10px 16px}
+@media (max-width:560px){.carta{grid-template-columns:1fr}.sortear{margin-left:0}}
+</style>
+</head>
+<body>
+<header><div>
+  <p>Consórcio Market</p>
+  <h1>Cartas de consórcio à venda</h1>
+</div></header>
+<main>
+  <div class="controles">
+    <span id="rotulo">Ordenar por</span>
+    <div class="opcoes" role="group" aria-labelledby="rotulo">
+      <button type="button" data-ordem="entrada" aria-pressed="true">Menor entrada</button>
+      <button type="button" data-ordem="credito" aria-pressed="false">Maior crédito</button>
+      <button type="button" data-ordem="custo" aria-pressed="false">Menor custo</button>
+    </div>
+    <button type="button" class="sortear" id="sortear">Sortear outras cartas</button>
+  </div>
+  <div id="conteudo" aria-live="polite"></div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
